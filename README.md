@@ -1,23 +1,66 @@
-# Paper 3 — Integral Picard lattices, Brauer--Manin obstructions, and orbifold covers of magic square surfaces
+# Integral Picard lattices, Brauer–Manin obstructions, and orbifold covers of magic square surfaces
 
-**Author:** Vladimir Mynka ([ORCID: 0009-0007-0538-3716](https://orcid.org/0009-0007-0538-3716))  
-**Preprint:** [aiXiv:2612.04758](https://aixiv.online/abs/2612.04758)  
-**Interactive Lean 4 Proof Workbench:** [https://magic-squares.mynka.tech/en/lean](https://magic-squares.mynka.tech/en/lean) ([Русская версия](https://magic-squares.ru.mynka.tech/ru/lean))  
-**Full Six-Paper Archive:** [VladimirMynka/magic-squares-lean](https://github.com/VladimirMynka/magic-squares-lean)
+Vladimir Mynka · [ORCID 0009-0007-0538-3716](https://orcid.org/0009-0007-0538-3716) · [aiXiv:2612.04758](https://aixiv.online/abs/2612.04758) · certXiv:2612.00114
 
-This focused verification repository contains the **zero-Mathlib Lean 4.36.0** certificate package (`lean/picard-brauer-cert/`, **433 public theorems**) for Paper 3 of the six-paper magic-squares series, proving unconditionally that the nine-square magic surface has geometric Picard number 426 and rational Picard number 222, computing integral Picard saturations and algebraic Brauer groups across all 12 types with $\ge 7$ roots, and proving $q(\widetilde{W}) = 0$ for every finite orbifold cover.
+This repository supports Paper 3. The paper combines mathematical proofs, finite Lean certificates and external calculations. Only the Lean directory is declared in `certxiv.json`. The external scripts, input and transcripts are for independent replay. The canonical PDF embeds the nine Lean package files and the four main scripts. The certXiv edition uses this repository and has no attachments. The additional matrix verifier and evidence are repository files.
 
-## Contents (`lean/picard-brauer-cert/`)
-- `PicardBrauerCert/Picard9of9.lean` — local determinant comparison at 3 proving $\rho_{\overline{\mathbb{Q}}}(X) = 426$, $\rho_{\mathbb{Q}}(X) = 222$, and locating the two missing curve classes beyond rank 424
-- `PicardBrauerCert/BrauerManin.lean` — integral meridian saturation, explicit generators of $\operatorname{Br}_1(X)/\operatorname{Br}(\mathbb{Q})$ across all 12 types, and restricted adeles orthogonal to all compact Brauer classes
-- `PicardBrauerCert/OrbifoldCovers.lean` — orbifold fundamental groups, finite quasi-étale covers, irregularity $q(\widetilde{W}) = 0$, and Todd–Coxeter / character-table certificates
-- `PicardBrauerCert/MainTheorems.lean` — top-level theorem exports
-- `PicardBrauerCert/AxiomCheck.lean` — `#print axioms` audit (standard kernel axioms only, zero `sorry`, zero `native_decide`, zero custom axioms)
+## What Lean checks
 
-## Independent Replay (Lean 4.36.0)
+The complete package is in [lean/picard-brauer-cert](lean/picard-brauer-cert), pinned to Lean 4.36.0 with no Mathlib dependency.
+
+* [Picard9of9.lean](lean/picard-brauer-cert/PicardBrauerCert/Picard9of9.lean) checks finite-field arithmetic, encoded traces, polynomial and determinant tests, character totals, record supports and representative equations. Identifying the traces with geometric Frobenius, proving the upper bound and interpreting the splitting curves require the paper. Neither the 426 nor the 222 argument needs Singer's file.
+* [BrauerManin.lean](lean/picard-brauer-cert/PicardBrauerCert/BrauerManin.lean) checks the initial lattice character data, cocycle identities, tangent and sign calculations and fixed-space witnesses. The meridian presentation and geometric interpretation of the symbols are proved in the paper. Saturation and the final cohomology upper bounds use the external matrices.
+* [MainTheorems.lean](lean/picard-brauer-cert/PicardBrauerCert/MainTheorems.lean) contains five results. `divisorCounts` sums the specified columns to 766, 426 and 424. The 424 rule already subtracts two in character 495. Its identification with the posted cycles requires the separate sign-orbit proof and transcription. `sameInputs` compares the splitting inputs. `rankTable` returns the twelve triples of geometric rank, rational rank and initial cohomology dimension under the character rule. `evaluationSpanOrders` gives the twelve finite span orders 8, 8, 2, 4, 2, 1, 2, 1, 1, 2, 4, 2 used as lower bounds. `fixedSpaceTest` compares 22 witness pairs against the polynomial tables.
+* [OrbifoldCovers.lean](lean/picard-brauer-cert/PicardBrauerCert/OrbifoldCovers.lean) checks twelve projected binary exceptional matrices with rank witnesses, `allArrangements`, `dyadicChart`, `oddDivisor` and `AFtwist`. The comparison with meridian rows and the Todd–Coxeter enumeration are external. The fundamental group, irregularity, compact finiteness for the twelve base resolutions, and simultaneous adelic descent on covers use mathematical arguments in the paper.
+
+## Kernel replay
+
+From the repository root run
+
 ```bash
-cd lean/picard-brauer-cert
-lake build
-lake env leanchecker PicardBrauerCert
-lake env lean PicardBrauerCert/AxiomCheck.lean
+(
+  cd lean/picard-brauer-cert
+  export LEAN_NUM_THREADS=2
+  ulimit -s 8192 &&
+  lake build &&
+  lake env leanchecker PicardBrauerCert.BrauerManin PicardBrauerCert.MainTheorems PicardBrauerCert.OrbifoldCovers PicardBrauerCert.Picard9of9 PicardBrauerCert &&
+  lake env lean PicardBrauerCert/AxiomCheck.lean
+)
 ```
+
+[Build and replay](evidence/replay_receipt.txt) and [axiom output](evidence/axiom_report.txt) record the local run. The latter covers 433 declarations. These are local results and make no claim about a new remote CI run.
+
+## External replay
+
+Run from the root with Node.js 22, GNU C++17 and gzip. The commands below regenerate the corresponding evidence. To check the supplied bytes first run `sha256sum -c evidence/SHA256SUMS`.
+
+```bash
+set -eo pipefail
+pkg=lean/picard-brauer-cert
+node scripts/records.cjs "$pkg/PicardBrauerCert/Picard9of9.lean" <evidence/Comps.m >evidence/records.json
+MATRIX_DIR=evidence/matrices node scripts/meridians.cjs >evidence/meridians.txt
+node scripts/verify.cjs >evidence/verify.txt
+(cd "$pkg" && node ../../scripts/orbifold.cjs) >evidence/orbifold.txt
+g++ -std=c++17 -O3 scripts/cosets.cpp -o cosets
+node scripts/orbifold.cjs wires | COSET_TABLE=evidence/cosets.table ./cosets >evidence/cosets.txt 2>&1
+gzip -nf evidence/cosets.table
+rm cosets
+```
+
+### Data provenance
+
+[Comps.m](evidence/Comps.m) preserves [Singer's pinned bytes](https://raw.githubusercontent.com/BenSinger2005/A-Geometric-Approach-to-3-x-3-Magic-Squares-of-Squares/558c99945561bc3eb7a07c01c2ce72798b9cfea7/Comps.m) including CRLF. SHA-256 is `2c262f22a83d73d30d3f97483290eaf2ae2ad1f61c099f838403ab78cd4c9d80`. The parser verifies that digest, 948 records, the 416 line records and the remaining 532 supports. [The audit](evidence/records.json) lists all 112 parenthesized factors by one-based record and equation. It preserves those coefficients, checks nonvanishing by their restricted form and rejects duplicate monomials. They occur only in support comparisons. The paper proves why sorting factors, clearing denominators and normalizing an equation's overall sign are valid.
+
+### Matrices and both inclusions
+
+Each mask in [matrices](evidence/matrices) has two gzip-compressed JSON files, including auxiliary mask 238. Use zero-based indices except for signed permutations. Arithmetic is modulo 65536.
+
+* In `T-rows.json.gz`, `raw` contains every equation, including zeros. Each row alternates column and residue, with omitted entries zero. The width is `n`. The outer order is infinity, then the return rows in `arr.ev` order with each triple followed by its exceptional equation. The inner order is `sheets`. Columns are the oriented free `edges`, the plane class, signed curves `cs` and negative exceptional blocks `ns`. The array `C` gives the signed curve responses before sheet multiplication.
+* In `T-smith.json.gz`, `H` is the dense trailing basis of L, `sn` its Smith valuations, `u` their sum and `G` the three signed one-based permutations. Each of four `levels` stores j, the basis for J + 2^j L and its valuations. The free rank is `rho`. The entries of `d` subtract u and j times that rank from the four valuation sums.
+* [verify.cjs](scripts/verify.cjs) reads the files without importing the generator. It constructs pivots by input combinations, reduces every original row back to zero, checks free unit pivots and compares the resulting bases. It repeats the two inclusions for all four levels, checks the invariant rank by averaging traces and recomputes Smith multiplicities by iterated reduction modulo two. [Output](evidence/verify.txt) gives mask, height, width, log index of L, four log indices and four corrected dimensions. This verifies the algebra given the rows. The access paths, completeness and exceptional weights require the meridian argument in the paper.
+
+### Enumeration
+
+[orbifold.txt](evidence/orbifold.txt) starts with the crossing blocks, followed by mask, projected rank and sign image size. The enumeration is for the projective nine-line arrangement orbifold group on 511, before taking the kernel of the 256-sheet sign map. It uses nine involutions and eight triple commutators, also involutions. The 61 words impose the projective product, the 36 pair relations and the 24 triple centralizations.
+
+[cosets.txt](evidence/cosets.txt) records allocated and surviving vertices after each pass, ending at 665611 and 32768. In [cosets.table.gz](evidence/cosets.table.gz) the header gives generator and word counts. Each word has a length then zero-based generator indices. Each remaining line has a surviving vertex label followed by its 17 neighbors in generator order. The program checks every involution and relator at every surviving vertex. The upper bound uses the replay of the forced merges. The matching lower bound uses the paper's explicit covers.

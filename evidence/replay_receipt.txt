@@ -1,0 +1,45 @@
+516157ac67ebeda4fc2a0b828b0ab701c65a9d1a548c2c020bfc16a7605e5bc4  PicardBrauerCert.lean
+c9eb9de598a7b5e8ec5639b8dd6f3431ff205dc7d8ec30db6171c93beda389ba  PicardBrauerCert/AxiomCheck.lean
+62ea86f5275b627d82885797a5dec50f4b91ef2b48cb0d12d734fb4537fa6480  PicardBrauerCert/BrauerManin.lean
+35de3034165c12283b3c230aae47939174c8b6c65db349e5146d552eb36173ee  PicardBrauerCert/MainTheorems.lean
+555396d977a63b654e23d7a9b88502ccfdf554fc1f694eb62d44bd00b183befa  PicardBrauerCert/OrbifoldCovers.lean
+cfc4d5eec6077b80747a6720bfaa6b637291f4179038f6edfe4d204d63c19bfc  PicardBrauerCert/Picard9of9.lean
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+ℹ [2/12] Built PicardBrauerCert.OrbifoldCovers (23s)
+info: PicardBrauerCert/OrbifoldCovers.lean:732:0: 'Wave4K.nodes511' depends on axioms: [propext]
+info: PicardBrauerCert/OrbifoldCovers.lean:947:0: 'Wave4K.nodes495' depends on axioms: [propext]
+info: PicardBrauerCert/OrbifoldCovers.lean:1206:0: 'Wave4K.nodes383' depends on axioms: [propext]
+info: PicardBrauerCert/OrbifoldCovers.lean:1443:0: 'Wave4K.nodes510' depends on axioms: [propext]
+info: PicardBrauerCert/OrbifoldCovers.lean:1525:0: 'Wave4K.nodes382' depends on axioms: [propext]
+info: PicardBrauerCert/OrbifoldCovers.lean:1619:0: 'Wave4K.nodes351' depends on axioms: [propext]
+info: PicardBrauerCert/OrbifoldCovers.lean:1699:0: 'Wave4K.nodes367' depends on axioms: [propext]
+info: PicardBrauerCert/OrbifoldCovers.lean:1789:0: 'Wave4K.nodes319' depends on axioms: [propext]
+info: PicardBrauerCert/OrbifoldCovers.lean:1889:0: 'Wave4K.nodes381' depends on axioms: [propext]
+info: PicardBrauerCert/OrbifoldCovers.lean:1971:0: 'Wave4K.nodes506' depends on axioms: [propext]
+info: PicardBrauerCert/OrbifoldCovers.lean:2044:0: 'Wave4K.nodes494' depends on axioms: [propext]
+info: PicardBrauerCert/OrbifoldCovers.lean:2128:0: 'Wave4K.nodes254' depends on axioms: [propext]
+info: PicardBrauerCert/OrbifoldCovers.lean:2148:0: 'Wave4K.allArrangements' depends on axioms: [propext]
+info: PicardBrauerCert/OrbifoldCovers.lean:2157:0: 'Wave4K.dyadicChart' does not depend on any axioms
+info: PicardBrauerCert/OrbifoldCovers.lean:2166:0: 'Wave4K.oddDivisor' depends on axioms: [propext, Quot.sound]
+info: PicardBrauerCert/OrbifoldCovers.lean:2173:0: 'Wave4K.AFtwist' does not depend on any axioms
+✔ [3/12] Built PicardBrauerCert.BrauerManin (73s)
+✔ [6/12] Built PicardBrauerCert.Picard9of9 (404s)
+✔ [8/12] Built PicardBrauerCert.MainTheorems (442ms)
+✔ [10/12] Built PicardBrauerCert (287ms)
+Build completed successfully (12 jobs).
+
+Working directory    lean/picard-brauer-cert
+Environment          LEAN_NUM_THREADS=2
+ulimit -s 8192    [exit 0]
+lake build    [exit 0, verbatim output above following source hashes and lake --version]
+lake env leanchecker PicardBrauerCert.BrauerManin PicardBrauerCert.MainTheorems PicardBrauerCert.OrbifoldCovers PicardBrauerCert.Picard9of9 PicardBrauerCert    [exit 0, no output]
+lake env lean PicardBrauerCert/AxiomCheck.lean    [exit 0, verbatim output in axiom_report.txt]
+4dd428d358f607479b1afea597977eb03561283f9691a10f7148ac5dca53e0d2  evidence/axiom_report.txt
+v22.23.2
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0
+node scripts/records.cjs lean/picard-brauer-cert/PicardBrauerCert/Picard9of9.lean <evidence/Comps.m    [exit 0, records.json]
+MATRIX_DIR=evidence/matrices node scripts/meridians.cjs    [exit 0, meridians.txt]
+(cd lean/picard-brauer-cert && node ../../scripts/orbifold.cjs)    [exit 0, orbifold.txt]
+g++ -std=c++17 -O3 scripts/cosets.cpp -o cosets    [exit 0]
+node scripts/orbifold.cjs wires | COSET_TABLE=evidence/cosets.table ./cosets    [exit 0, cosets.txt, table subsequently compressed with gzip -n]
+node scripts/verify.cjs    [exit 0, verify.txt]

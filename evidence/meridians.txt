@@ -1,0 +1,26 @@
+511 Gram integral, G stable, determinant valuation 508
+511 index 596 snf 249,7,9,92,52,15,2 coh 3,3,3,3
+495 Gram integral, G stable, determinant valuation 168
+495 index 267 snf 61,3,16,52,14,4 coh 3,3,3,3
+383 Gram integral, G stable, determinant valuation 151
+383 index 222 snf 91,5,6,45,15,2 coh 1,1,1,1
+510 Gram integral, G stable, determinant valuation 160
+510 index 244 snf 76,4,11,49,14,3 coh 2,2,2,2
+382 Gram integral, G stable, determinant valuation 40
+382 index 91 snf 22,2,9,21,2 coh 1,1,1,1
+351 Gram integral, G stable, determinant valuation 35
+351 index 89 snf 29,3,5,20,4 coh 0,0,0,0
+367 Gram integral, G stable, determinant valuation 40
+367 index 85 snf 22,2,9,19,2 coh 1,1,1,1
+319 Gram integral, G stable, determinant valuation 37
+319 index 75 snf 29,3,5,18,2 coh 0,0,0,0
+381 Gram integral, G stable, determinant valuation 32
+381 index 66 snf 36,4,1,16,3 coh 0,0,0,0
+506 Gram integral, G stable, determinant valuation 40
+506 index 92 snf 22,2,9,20,3 coh 1,1,1,1
+494 Gram integral, G stable, determinant valuation 42
+494 index 106 snf 15,1,13,22,2,1 coh 2,2,2,2
+254 Gram integral, G stable, determinant valuation 36
+254 index 101 snf 22,2,9,20,4,1 coh 1,1,1,1
+238 Gram integral, G stable, determinant valuation 4
+238 index 50 snf 0,1,10,8,0,1 coh 1,1,1,1

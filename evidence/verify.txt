@@ -1,0 +1,13 @@
+511 14592 1323 both inclusions checked 596 821,1043,1265,1487 3,3,3,3
+495 6272 535 both inclusions checked 267 352,434,516,598 3,3,3,3
+383 5760 549 both inclusions checked 222 309,395,481,567 1,1,1,1
+510 6016 542 both inclusions checked 244 332,418,504,590 2,2,2,2
+382 2368 217 both inclusions checked 91 122,152,182,212 1,1,1,1
+351 2240 222 both inclusions checked 89 121,153,185,217 0,0,0,0
+367 2368 215 both inclusions checked 85 117,148,179,210 1,1,1,1
+319 2240 218 both inclusions checked 75 107,139,171,203 0,0,0,0
+381 2112 221 both inclusions checked 66 99,132,165,198 0,0,0,0
+506 2368 217 both inclusions checked 92 125,157,189,221 1,1,1,1
+494 2496 215 both inclusions checked 106 138,168,198,228 2,2,2,2
+254 2368 219 both inclusions checked 101 138,174,210,246 1,1,1,1
+238 992 85 both inclusions checked 50 63,75,87,99 1,1,1,1
