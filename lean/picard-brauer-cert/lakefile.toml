@@ -1,0 +1,5 @@
+name = "picard-brauer-cert"
+defaultTargets = ["PicardBrauerCert"]
+
+[[lean_lib]]
+name = "PicardBrauerCert"
