@@ -1,6 +1,8 @@
 # Integral Picard lattices, Brauer–Manin obstructions, and orbifold covers of magic square surfaces
 
-Vladimir Mynka · [ORCID 0009-0007-0538-3716](https://orcid.org/0009-0007-0538-3716) · [aiXiv:2612.04758](https://aixiv.online/abs/2612.04758) · certXiv:2612.00114
+[![Verify Lean 4.36.0 Kernel & Evidence](https://github.com/VladimirMynka/magic-squares-paper3-picard-brauer/actions/workflows/verify.yml/badge.svg)](https://github.com/VladimirMynka/magic-squares-paper3-picard-brauer/actions/workflows/verify.yml)
+
+Vladimir Mynka · [ORCID 0009-0007-0538-3716](https://orcid.org/0009-0007-0538-3716) · [aiXiv:2612.04758](https://aixiv.online/abs/2612.04758) · [certXiv:2612.00114](https://certxiv.org/abs/certxiv:2612.00114)
 
 This repository supports Paper 3. The paper combines mathematical proofs, finite Lean certificates and external calculations. Only the Lean directory is declared in `certxiv.json`. The external scripts, input and transcripts are for independent replay. The canonical PDF embeds the nine Lean package files and the four main scripts. The certXiv edition uses this repository and has no attachments. The additional matrix verifier and evidence are repository files.
 
