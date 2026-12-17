@@ -1,0 +1,48 @@
+Comps.m SHA-256 2c262f22a83d73d30d3f97483290eaf2ae2ad1f61c099f838403ab78cd4c9d80
+948 records, 7176 homogeneous equations, 20972 distinct terms within equations
+Exact reassembly after whitespace removal. Rational factors have positive denominator.
+Variables abcdmefgh, exponents 1 to 4. Distinct radicals i,sqrt2,sqrt3 use bits 1,2,4.
+Radicands by product mask 1,-1,2,-2,3,-3,6,-6 (coefficient encoding, no minimal-field inference).
+1..416 lines, 33 complete sign orbits. 1..416 and 417..801 each have zero binomials.
+417..801 selected orbits checked against Picard9of9.records, total 192
+ representative 417 size 16
+ representative 505 size 16
+ representative 506 size 16
+ representative 507 size 16
+ representative 508 size 16
+ representative 509 size 16
+ representative 510 size 16
+ representative 511 size 16
+ representative 473 size 32
+ representative 769 size 32
+417..948 parity unions equal Picard9of9.supports, 532 entries.
+802..948 preserve 112 binomials verbatim apart from whitespace. See records.json for locations.
+/^\(-?(2\*)?(sqrt2\*i|sqrt3(\*i|\*sqrt2)?)[+-][1-4]\)$/
+A nonzero rational plus a nonzero multiple of an irrational or nonreal radical cannot vanish.
+Only monomial parity uses these terms. No substitution by 1 or ideal equivalence is assumed.
+(-2*sqrt2*i+1) 7
+(-2*sqrt2*i+2) 1
+(-2*sqrt3*sqrt2+2) 1
+(-2*sqrt3*sqrt2+3) 1
+(-sqrt3*i+1) 8
+(-sqrt3*sqrt2+1) 1
+(-sqrt3*sqrt2+4) 7
+(-sqrt3*sqrt2-2) 6
+(-sqrt3+1) 2
+(-sqrt3+2) 2
+(-sqrt3+3) 6
+(-sqrt3-1) 8
+(-sqrt3-2) 6
+(2*sqrt2*i+1) 1
+(2*sqrt2*i+2) 7
+(2*sqrt3*sqrt2+2) 1
+(2*sqrt3*sqrt2+3) 1
+(sqrt3*i+1) 8
+(sqrt3*sqrt2+1) 1
+(sqrt3*sqrt2+4) 7
+(sqrt3*sqrt2-2) 6
+(sqrt3+1) 2
+(sqrt3+2) 8
+(sqrt3+3) 6
+(sqrt3-1) 2
+(sqrt3-2) 6

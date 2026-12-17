@@ -6,6 +6,18 @@ Vladimir Mynka · [ORCID 0009-0007-0538-3716](https://orcid.org/0009-0007-0538-3
 
 This repository supports Paper 3. The paper combines mathematical proofs, finite Lean certificates and external calculations. Only the Lean directory is declared in `certxiv.json`. The external scripts, input and transcripts are for independent replay. The canonical PDF embeds the nine Lean package files and the four main scripts. The certXiv edition uses this repository and has no attachments. The additional matrix verifier and evidence are repository files.
 
+## Review guide
+
+Start with the [theorem and evidence map](evidence/VERIFICATION_MAP.md).
+The [Lean digest](evidence/lean_statements_digest.txt) gives the main definitions
+and statements. The complete verbatim signatures are split into
+[part 1, 217](evidence/lean_signatures_part1.txt) and
+[part 2, 216](evidence/lean_signatures_part2.txt).
+The [axiom summary](evidence/axiom_summary.txt) groups the 433 names by
+module and exact dependencies. The [records audit](evidence/records_audit.txt),
+[Q₂ trace](evidence/q2_trace.txt) and [Galois audit](evidence/galois_action_audit.txt)
+give compact entry points to the external evidence.
+
 ## What Lean checks
 
 The complete package is in [lean/picard-brauer-cert](lean/picard-brauer-cert), pinned to Lean 4.36.0 with no Mathlib dependency.
@@ -21,12 +33,14 @@ From the repository root run
 
 ```bash
 (
+  set -eo pipefail
   cd lean/picard-brauer-cert
   export LEAN_NUM_THREADS=2
   ulimit -s 8192 &&
+  lake clean &&
   lake build &&
   lake env leanchecker PicardBrauerCert.BrauerManin PicardBrauerCert.MainTheorems PicardBrauerCert.OrbifoldCovers PicardBrauerCert.Picard9of9 PicardBrauerCert &&
-  lake env lean PicardBrauerCert/AxiomCheck.lean
+  lake env lean PicardBrauerCert/AxiomCheck.lean | diff -u ../../evidence/axiom_report.txt -
 )
 ```
 
@@ -34,20 +48,47 @@ From the repository root run
 
 ## External replay
 
-Run from the root with Node.js 22, GNU C++17 and gzip. The commands below regenerate the corresponding evidence. To check the supplied bytes first run `sha256sum -c evidence/SHA256SUMS`.
+After the kernel build, run from the root with Bash, Node.js 22, GNU C++17,
+gzip and the pinned Lake environment. The [replay script](scripts/replay.sh)
+uses temporary files, compares the decompressed bytes of every matrix and
+the coset table, and diffs every generated transcript. It leaves the
+archived inputs intact.
+
+```bash
+sha256sum -c evidence/SHA256SUMS
+bash scripts/replay.sh
+```
+
+To inspect individual checks from the same directory, run
 
 ```bash
 set -eo pipefail
 pkg=lean/picard-brauer-cert
-node scripts/records.cjs "$pkg/PicardBrauerCert/Picard9of9.lean" <evidence/Comps.m >evidence/records.json
-MATRIX_DIR=evidence/matrices node scripts/meridians.cjs >evidence/meridians.txt
-node scripts/verify.cjs >evidence/verify.txt
-(cd "$pkg" && node ../../scripts/orbifold.cjs) >evidence/orbifold.txt
-g++ -std=c++17 -O3 scripts/cosets.cpp -o cosets
-node scripts/orbifold.cjs wires | COSET_TABLE=evidence/cosets.table ./cosets >evidence/cosets.txt 2>&1
-gzip -nf evidence/cosets.table
-rm cosets
+node scripts/records.cjs "$pkg/PicardBrauerCert/Picard9of9.lean" <evidence/Comps.m | diff -u evidence/records.json -
+node scripts/records.cjs "$pkg/PicardBrauerCert/Picard9of9.lean" --audit <evidence/Comps.m | diff -u evidence/records_audit.txt -
+for name in lean_statements_digest lean_signatures_part{1,2} axiom_summary; do
+  node scripts/digests.cjs "$name" | diff -u "evidence/$name.txt" -
+done
+node scripts/meridians.cjs | diff -u evidence/meridians.txt -
+node scripts/verify.cjs | diff -u evidence/verify.txt -
+node scripts/verify_galois.cjs | diff -u evidence/galois_action_audit.txt -
+node scripts/verify_q2_trace.cjs | diff -u evidence/q2_trace.txt -
+(cd "$pkg" && node ../../scripts/orbifold.cjs) | diff -u evidence/orbifold.txt -
 ```
+
+[verify_q2_trace.cjs](scripts/verify_q2_trace.cjs) reverses each cluster by
+prefix conjugation. It compares all 20 responses on each mask with both
+the worked table and the archived Q₂ column.
+[verify_galois.cjs](scripts/verify_galois.cjs) reconstructs curve signs from
+restricted forms and exceptional translations from ratios at triple points.
+It checks the transported line equations against Picard9of9.splitLines,
+matches curves by mask and ordinal and keeps binary node labels fixed.
+It evaluates the actual Lean definitions through `lake env lean --stdin`
+and checks signed conjugacy, all eight multiplicities and stability of H
+modulo 65536. The separate Smith check bounds each valuation below 16,
+so reduction detects membership over the 2-adic integers. Auxiliary 238
+uses the general definitions only. The twelve main masks also have
+explicit rank theorems.
 
 ### Data provenance
 

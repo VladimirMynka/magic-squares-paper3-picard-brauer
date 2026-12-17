@@ -1,0 +1,12 @@
+AxiomCheck.lean / axiom_report.txt. Exact profiles in column order
+  1  none
+  2  propext
+  3  propext, Quot.sound
+  4  propext, Classical.choice, Quot.sound
+Module | declarations | 1 2 3 4
+Picard9of9 | 388 | 2 115 0 271
+BrauerManin | 24 | 0 0 4 20
+OrbifoldCovers | 16 | 2 13 1 0
+MainTheorems | 5 | 0 1 0 4
+All | 433 | 4 129 5 295
+sorryAx 0, ofReduceBool 0, ofTrustCompiler 0

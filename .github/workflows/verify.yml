@@ -12,9 +12,14 @@ concurrency:
 
 jobs:
   verify:
-    name: Pure Lean 4.36.0 Kernel Replay (PicardBrauerCert)
+    name: Lean 4.36.0 and external evidence replay
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    env:
+      LEAN_NUM_THREADS: 2
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -52,3 +57,11 @@ jobs:
           lake env lean PicardBrauerCert/AxiomCheck.lean > .lake/axiom_check_ci.txt 2>&1
           diff -u ../../evidence/axiom_report.txt .lake/axiom_check_ci.txt
           ! grep -E '(sorryAx|ofReduceBool|ofTrustCompiler)' .lake/axiom_check_ci.txt
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Replay records, digests, matrices, braid, Galois action and cosets
+        run: bash scripts/replay.sh

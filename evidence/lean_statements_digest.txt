@@ -1,0 +1,212 @@
+Lean 4.36.0. Selected definitions and theorem statements, without proofs.
+For all 433 signatures see lean_signatures_part1.txt and lean_signatures_part2.txt.
+For geometric hypotheses and input provenance see VERIFICATION_MAP.md.
+
+Picard9of9.lean  /  PicardBrauerCert.Picard
+def traceAt (f : FieldData) (i : Nat) : Int :=
+  if i < 16 then sixSum f (pack f) (rep i) else octSum f (pack f) ((i-16)/2+16) (i%2 == 1)
+def checkRecord (d : Datum) : Bool :=
+  let (id,v,rs,eqs) := d
+  let ls := orderAS.map fun i => restrictTo v grid[i]!
+  let r := supports[id-417]!
+  let vec := fun (l : Poly) => (l[0]!,l[1]!,l[2]!)
+  dot (vec v[0]!) (cross (vec v[1]!) (vec v[2]!)) != 0 &&
+  (List.range 9).all (fun i =>
+    if r.testBit i then (radMul rs[i]! rs[i]!).2 == ls[i]! else rs[i]!.2 == [0,0]) &&
+  eqs.all fun eq =>
+    let ts := eq.map (termValue ls rs)
+    (eq.all fun t => t.2.2.length == eq.head!.2.2.length &&
+      (List.range 9).all fun i => r.testBit i || t.2.2.count i % 2 == 0) &&
+    (ts.all fun t => t.1 == ts.head!.1) &&
+    ((ts.map Prod.snd).foldl plus []).all (· == 0)
+def charRow (r : Nat) : List Nat :=
+  let d := baseDim r
+  let z := nodes r
+  let g := pg r
+  let i := (six ++ eight).findIdx fun b => (orbit b).contains r
+  let a := if i < 16 then split[i]!.length else
+    if i == 18 then 3 else if i == 19 then d else 0
+  [d+z,g,d+z-2*g,z+a,z+a-(if r == 495 then 2 else 0)]
+def charTotals (k : Nat) :=
+  let rows := (sets k).map charRow
+  (List.range 5).map fun i => (rows.map fun row => row[i]!).sum
+theorem fieldCheck : fields.all FieldData.valid = true
+theorem total8 : parts8.sum = raw 19 2 3
+theorem total14 : parts14.sum = raw 19 4 3
+theorem total17 : parts17.sum = raw 19 5 3
+theorem signs : (List.range 22).map choices = discChars.map (fun d => [d])
+theorem onePrime : single.all (fun (i,j) => testNC i j && degR i % 2 == 0) = true
+theorem twoPrimes : double.all (fun (i,j,k) =>
+  testNC i j && testNC i k && degR i % 2 == 1 &&
+  mismatch (delta i j) (delta i k)) = true
+theorem sufficient : (List.range 7).all (fun j =>
+  (leg primes[j]! discChars[19]! == -1 || traces[j]![19]!.length == 3) &&
+  traces[j]![20]!.length >= traces[j]![21]!.length &&
+  (List.range 22).all fun i => (frobenius i j).length == dims[i]! + 1) = true
+theorem arrangement :
+    pts.length = 20 ∧
+    (pts.all fun u => u != (0,0,0) && (pts.filter fun v => cross u v == (0,0,0)).length == 1) = true ∧
+    (pairs.all fun (i,j) =>
+      let v := cross grid[i]! grid[j]!
+      v != (0,0,0) && pts.any (fun w => cross v w == (0,0,0)) &&
+      grid.all (fun l => (dot v l).natAbs ≤ 4)) = true ∧
+    ((pts.map incidence).countP fun r => (select r).length == 2) = 12 ∧ triples.length = 8 ∧
+    triples.length * 2^(9-3-1) = 256
+theorem hodge : [0,2,4,6,8].map summary =
+  [[1,1,8,1,0,9],[36,8,120,0,0,120],[126,23,120,78,0,198],
+   [84,16,8,344,84,184],[9,3,0,87,27,33]]
+theorem orbits :
+  ((sets 6).all (six.flatMap orbit).contains) = true ∧ ((sets 8).all (eight.flatMap orbit).contains) = true ∧
+  six.map baseDim = dims.take 16 ∧ eight.map baseDim = [9,10,11] ∧
+  (six ++ eight).map (fun r => (orbit r).length) =
+    [4,8,4,4,8,8,8,8,4,4,2,4,4,8,4,2,4,4,1]
+theorem ledger :
+    sixT = 256 ∧ eightT = 84 ∧
+    9+120+198+184+33 = 544 ∧ 544+2*(84+27) = 766 ∧
+    766-sixT-eightT = 426 ∧ 256+1+78 = 335 ∧
+    335+(344-sixT)+1 = 424 ∧ 426 < 518
+theorem lineCertificates : (List.range 16).all (fun i =>
+    let ls := splitLines[i]!
+    ls.length + (if i == 15 then 1 else 0) == split[i]!.length &&
+    ls.eraseDups.length == ls.length &&
+    (ls.zip split[i]!).all fun (l,d) => checkLine (rep i) l d) = true
+theorem centreEquations :
+    centre [0,0] = [0,1,-2,1,0] ∧
+    centre [1,1] = [0,0,-4,0,0] ∧
+    centre [1,-3] = [0,0,12,-96,192]
+theorem outsideCentre : supports.length = 532 ∧
+    supports.all (fun r => r &&& 495 != 495) = true
+theorem recordEquations : records.all checkRecord = true
+theorem sixSupport : (splitLines.flatten.all (fun l =>
+    (planes.flatMap images).any (parallel l))) = true ∧
+    ((records.drop 8).map rootsSupport) = [427,238] ∧
+    ((records.drop 8).map conicClass) = [4,4] ∧
+    ((records.drop 8).all fun d => (orbit (rep 15)).contains (rootsSupport d)) = true
+theorem fourSupport :
+  missing.length = 8 ∧ ((records.take 8).all fun d =>
+    missing.contains (rootsSupport d - 16)) = true ∧
+    ((records.take 8).map rootsSupport).eraseDups.length = 8
+theorem allPolynomials : (List.range 22).all (fun i =>
+    (List.range 7).all fun j => appendix[i]![j]! == frobenius i j &&
+      newtonCheck i j) = true
+theorem characterRanks : [0,2,4,6,8].map charTotals =
+  [[9,0,9,9,9],[120,0,120,120,120],[198,0,198,198,198],
+   [352,84,184,96,96],[87,27,33,3,1]]
+
+BrauerManin.lean  /  PicardBrauerCert.Brauer
+def curves (t : Nat) := 0 :: ((small ++ big).flatMap fun (r,l) => if sub r t then l else [])
+def blocks (t : Nat) := (triples.filter (fun p => sub (inc p) t)).map fun p =>
+  let a := (ls (t-inc p)).map fun v => cls (dot p v)
+  a.tail.map fun k => k ^^^ a.head!
+def act (t g : Nat) : List (List Int) :=
+  let c := curves t
+  ((List.range c.length).map fun i => if oddDot g c[i]! then -(Int.ofNat (i+1)) else ↑(i+1)) ::
+  ((blocks t).map fun a => (List.range (2^a.length)).map fun i => Int.ofNat ((i ^^^ shift a g)+1))
+def row (t : Nat) :=
+  let c := curves t
+  let n := nodes t
+  [hist c, hist n, hist (c++n), [c.length+n.length,(c++n).count 0,c.length-c.count 0]]
+def spanRank (t : Nat) :=
+  let a := (syms.filter fun (i,j) => sub (i ||| j) t).map evalMask
+  let s := a.foldl (fun (u : List Nat) i => u ++ u.map (· ^^^ i)) [0]
+  s.eraseDups.length
+theorem boundary : triples.map inc = [7,73,273,146,84,292,56,448] ∧
+    small.length = 78 ∧ (small.all fun p => p.2.head! < 8) = true ∧
+    (big.map Prod.fst).eraseDups.length = 93 ∧ big.length = 93 ∧
+    (curves 511).length = 170
+theorem rank511 : row 511 = [[110,9,4,12,19,8,8,0],[112,48,80,16,0,0,0,0],[222,57,84,28,19,8,8,0],[426,222,60]] ∧
+    verify 511 [222,57,84,28,19,8,8,0] = true
+theorem signCocycle (c : Nat → Int) (s : Nat → Bool) (a : Nat) (ha : s a = true)
+    (comm : ∀ i j, c i + (if s i then -c j else c j) =
+                   c j + (if s j then -c i else c i)) (j : Nat) :
+    c j = if s j then c a else 0
+theorem signQuotient (x y : Int) :
+    (∃ z : Int, x-y = -2*z) ↔ x%2 = y%2
+theorem permCocycle {I G : Type} (mul : G → G → G) (a : G → I → I)
+    (f : G → I → Int) (o i : I) (g t u : G)
+    (c : ∀ x y j, f (mul x y) j = f x j + f y (a x j))
+    (kill : ∀ x, a x o = o → f x o = 0)
+    (hi : a t o = i) (hu : a u o = a g i)
+    (hh : a (mul (mul t g) u) o = o) (hh' : a (mul t g) o = a g i)
+    (sq : a (mul u u) o = o) :
+    f g i = f u o - f t o
+theorem stabilizer (x e : Int) (he : e = e+e) (hx : e = x+x) : x = 0
+theorem basisCocycles :
+    ((List.range 8).all fun k =>
+      ((List.range 8).any (oddDot · k)) == (k != 0) &&
+      (List.range 8).all fun g => (List.range 8).all fun h =>
+        coc k (g ^^^ h) == coc k g + (if oddDot g k then -coc k h else coc k h)) = true
+theorem ruling (a b c x y z : Int) :
+    (a*(a+c)*x+a*b*y)^2 - (a*b*c*(-a-b-c))*y^2 =
+    a*(a+c)*(c*(a*x^2+b*y^2+c*z^2) +
+      (a*x+b*y+c*z)*(a*x+b*y-c*z))
+theorem normMult (x y z w : Int) :
+    (x*z+3*y*w)^2-3*(x*w+y*z)^2 = (x^2-3*y^2)*(z^2-3*w^2)
+theorem tangents :
+  (syms.all fun (u,v) => checkQ u && checkQ v) = true ∧
+  syms.map (fun p => value p 0) = [0,0,0,0,0] ∧
+  (syms.all fun p => (List.range 9).all fun i => value p (2^i) < 2) = true ∧
+  syms.map evalMask = [45,195,360,390,238]
+theorem lower : family.map spanRank = [8,8,2,4,2,1,2,1,1,2,4,2]
+theorem noFixed :
+  frob.length = 22 ∧ (frob.all fun (l,u,v) => u.1 != v.1 && hit l u && hit l v) = true
+theorem splittingFields : family.all fieldsOK = true
+
+OrbifoldCovers.lean  /  Wave4K
+def equalBlocks (m p : Nat) : Nat → Nat → Bool
+  | 0, x => x == 0
+  | k+1, x => parity m x == p && equalBlocks m p k (x >>> m)
+def pivots (tree : Tree) : Nat → List Nat → Bool
+  | _, [] => true
+  | last, w::ws =>
+    let x := combo tree 512 w
+    let bit := x ^^^ (x &&& (x-1))
+    last < bit && pivots tree bit ws
+def check (t m r n rank : Nat) (rows cert : List Nat) : Bool :=
+  let cells := (List.range 9).filter fun i => t.testBit i
+  let tree := ((List.range 9).foldl (fun b _ => pair b)
+    ((rows ++ List.replicate (512-n) 0).map Tree.leaf)).headD (.leaf 0)
+  (triples t).length == r && m == 2^(cells.length-4) &&
+  rows.length == n && n ≤ 512 && rows.all (fun x => equalBlocks m (parity m x) r x) &&
+  cert.length == rank && pivots tree 0 cert && rank + r == m*r + 1
+theorem nodes511 : check 511 32 8 426 249 rows511 cert511 = true
+theorem allArrangements : masks.all geometry = true
+theorem dyadicChart :
+    let a := (List.range 8).map (fun i => 4*i+1)
+    (a.all fun x => a.all fun y => a.all fun z => oddChart x y z) = true
+theorem oddDivisor (k a b : Int) (h : 2*a = (2*k+1)*b) :
+    (2*k+1) ∣ a
+theorem AFtwist :
+    527^2+23^2 = 2*373^2 ∧ 527^2+289^2 = 2*425^2 ∧
+    23^2+289^2 = 2*205^2 ∧ 565^2+205^2 = 2*425^2 ∧
+    (527+2*373+23)*(527+2*425+289) = 34*(36*7)^2 ∧
+    527^2+425^2 = 373^2+565^2
+
+MainTheorems.lean  /  PicardBrauerCert
+def columnSum (j : Nat) : Nat :=
+  (([0,2,4,6,8].map Picard.charTotals).map fun r => r[j]!).sum
+def curveSigns (i : Nat) : List Int :=
+  if i < 16 then Picard.split[i]! else
+  if i == 18 then Picard.split[21]! ++ Picard.split[20]! else []
+def ranks (t : Nat) := (row t)[3]!
+def agrees (i : Nat) (w : Witness) : Bool :=
+  let j := Picard.primes.idxOf w.1
+  j < 7 && w.2.1 == Picard.appendix[i]![j]!
+theorem divisorCounts :
+    columnSum 0 = 766 ∧ columnSum 3 = 426 ∧ columnSum 4 = 424
+theorem sameInputs :
+    Brauer.inputs = (List.range 19).map (fun i =>
+      (Picard.rep i, (curveSigns i).map Brauer.cls))
+theorem rankTable : family.map ranks =
+    [[426,222,60],[150,82,36],[164,86,22],[157,86,27],
+     [56,30,12],[61,32,9],[54,31,11],[57,32,7],
+     [60,33,3],[56,32,12],[54,30,16],[58,36,10]]
+theorem evaluationSpanOrders :
+    family.map spanRank = [8,8,2,4,2,1,2,1,1,2,4,2]
+theorem fixedSpaceTest :
+    frob.length = 22 ∧
+    ((List.range 22).all fun i =>
+      let (l,u,v) := frob[i]!
+      l == Picard.split[i]! && agrees i u && agrees i v) = true ∧
+    (frob.all fun (l,u,v) =>
+      u.1 != v.1 && hit l u && hit l v) = true

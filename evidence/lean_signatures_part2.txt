@@ -1,0 +1,326 @@
+Part 2 of 2. 216 of 433 signatures in source order. Proofs omitted.
+
+Picard9of9.lean  /  PicardBrauerCert.Picard
+theorem tr6_6 : traceAt (field 6) 6 = raw 6 2 1
+theorem tr6_7 : traceAt (field 6) 7 = raw 7 2 1
+theorem tr6_8 : traceAt (field 6) 8 = raw 8 2 1
+theorem tr6_9 : traceAt (field 6) 9 = raw 9 2 1
+theorem tr6_10 : traceAt (field 6) 10 = raw 10 2 1
+theorem tr6_11 : traceAt (field 6) 11 = raw 11 2 1
+theorem tr6_12 : traceAt (field 6) 12 = raw 12 2 1
+theorem tr6_13 : traceAt (field 6) 13 = raw 13 2 1
+theorem tr6_14 : traceAt (field 6) 14 = raw 14 2 1
+theorem tr6_15 : traceAt (field 6) 15 = raw 15 2 1
+theorem tr6_16 : traceAt (field 6) 16 = raw 16 2 1
+theorem tr6_17 : traceAt (field 6) 17 = raw 17 2 1
+theorem tr6_18 : traceAt (field 6) 18 = raw 18 2 1
+theorem tr6_19 : traceAt (field 6) 19 = raw 19 2 1
+theorem tr6_20 : traceAt (field 6) 20 = raw 20 2 1
+theorem tr6_21 : traceAt (field 6) 21 = raw 21 2 1
+theorem tr7_4 : traceAt (field 7) 4 = raw 4 2 2
+theorem tr7_6 : traceAt (field 7) 6 = raw 6 2 2
+theorem tr7_13 : traceAt (field 7) 13 = raw 13 2 2
+theorem tr7_16 : traceAt (field 7) 16 = raw 16 2 2
+theorem tr7_17 : traceAt (field 7) 17 = raw 17 2 2
+theorem tr7_18 : traceAt (field 7) 18 = raw 18 2 2
+theorem tr7_19 : traceAt (field 7) 19 = raw 19 2 2
+theorem tr9_0 : traceAt (field 9) 0 = raw 0 3 1
+theorem tr9_1 : traceAt (field 9) 1 = raw 1 3 1
+theorem tr9_2 : traceAt (field 9) 2 = raw 2 3 1
+theorem tr9_3 : traceAt (field 9) 3 = raw 3 3 1
+theorem tr9_4 : traceAt (field 9) 4 = raw 4 3 1
+theorem tr9_5 : traceAt (field 9) 5 = raw 5 3 1
+theorem tr9_6 : traceAt (field 9) 6 = raw 6 3 1
+theorem tr9_7 : traceAt (field 9) 7 = raw 7 3 1
+theorem tr9_8 : traceAt (field 9) 8 = raw 8 3 1
+theorem tr9_9 : traceAt (field 9) 9 = raw 9 3 1
+theorem tr9_10 : traceAt (field 9) 10 = raw 10 3 1
+theorem tr9_11 : traceAt (field 9) 11 = raw 11 3 1
+theorem tr9_12 : traceAt (field 9) 12 = raw 12 3 1
+theorem tr9_13 : traceAt (field 9) 13 = raw 13 3 1
+theorem tr9_14 : traceAt (field 9) 14 = raw 14 3 1
+theorem tr9_15 : traceAt (field 9) 15 = raw 15 3 1
+theorem tr9_16 : traceAt (field 9) 16 = raw 16 3 1
+theorem tr9_17 : traceAt (field 9) 17 = raw 17 3 1
+theorem tr9_18 : traceAt (field 9) 18 = raw 18 3 1
+theorem tr9_19 : traceAt (field 9) 19 = raw 19 3 1
+theorem tr9_20 : traceAt (field 9) 20 = raw 20 3 1
+theorem tr9_21 : traceAt (field 9) 21 = raw 21 3 1
+theorem tr10_0 : traceAt (field 10) 0 = raw 0 3 2
+theorem tr10_1 : traceAt (field 10) 1 = raw 1 3 2
+theorem tr10_2 : traceAt (field 10) 2 = raw 2 3 2
+theorem tr10_3 : traceAt (field 10) 3 = raw 3 3 2
+theorem tr10_4 : traceAt (field 10) 4 = raw 4 3 2
+theorem tr10_5 : traceAt (field 10) 5 = raw 5 3 2
+theorem tr10_6 : traceAt (field 10) 6 = raw 6 3 2
+theorem tr10_7 : traceAt (field 10) 7 = raw 7 3 2
+theorem tr10_8 : traceAt (field 10) 8 = raw 8 3 2
+theorem tr10_9 : traceAt (field 10) 9 = raw 9 3 2
+theorem tr10_10 : traceAt (field 10) 10 = raw 10 3 2
+theorem tr10_11 : traceAt (field 10) 11 = raw 11 3 2
+theorem tr10_12 : traceAt (field 10) 12 = raw 12 3 2
+theorem tr10_13 : traceAt (field 10) 13 = raw 13 3 2
+theorem tr10_14 : traceAt (field 10) 14 = raw 14 3 2
+theorem tr10_15 : traceAt (field 10) 15 = raw 15 3 2
+theorem tr10_16 : traceAt (field 10) 16 = raw 16 3 2
+theorem tr10_17 : traceAt (field 10) 17 = raw 17 3 2
+theorem tr10_18 : traceAt (field 10) 18 = raw 18 3 2
+theorem tr10_19 : traceAt (field 10) 19 = raw 19 3 2
+theorem tr10_20 : traceAt (field 10) 20 = raw 20 3 2
+theorem tr10_21 : traceAt (field 10) 21 = raw 21 3 2
+theorem tr11_17 : traceAt (field 11) 17 = raw 17 3 3
+theorem tr12_0 : traceAt (field 12) 0 = raw 0 4 1
+theorem tr12_1 : traceAt (field 12) 1 = raw 1 4 1
+theorem tr12_2 : traceAt (field 12) 2 = raw 2 4 1
+theorem tr12_3 : traceAt (field 12) 3 = raw 3 4 1
+theorem tr12_4 : traceAt (field 12) 4 = raw 4 4 1
+theorem tr12_5 : traceAt (field 12) 5 = raw 5 4 1
+theorem tr12_6 : traceAt (field 12) 6 = raw 6 4 1
+theorem tr12_7 : traceAt (field 12) 7 = raw 7 4 1
+theorem tr12_8 : traceAt (field 12) 8 = raw 8 4 1
+theorem tr12_9 : traceAt (field 12) 9 = raw 9 4 1
+theorem tr12_10 : traceAt (field 12) 10 = raw 10 4 1
+theorem tr12_11 : traceAt (field 12) 11 = raw 11 4 1
+theorem tr12_12 : traceAt (field 12) 12 = raw 12 4 1
+theorem tr12_13 : traceAt (field 12) 13 = raw 13 4 1
+theorem tr12_14 : traceAt (field 12) 14 = raw 14 4 1
+theorem tr12_15 : traceAt (field 12) 15 = raw 15 4 1
+theorem tr12_16 : traceAt (field 12) 16 = raw 16 4 1
+theorem tr12_17 : traceAt (field 12) 17 = raw 17 4 1
+theorem tr12_18 : traceAt (field 12) 18 = raw 18 4 1
+theorem tr12_19 : traceAt (field 12) 19 = raw 19 4 1
+theorem tr12_20 : traceAt (field 12) 20 = raw 20 4 1
+theorem tr12_21 : traceAt (field 12) 21 = raw 21 4 1
+theorem tr13_4 : traceAt (field 13) 4 = raw 4 4 2
+theorem tr13_6 : traceAt (field 13) 6 = raw 6 4 2
+theorem tr13_13 : traceAt (field 13) 13 = raw 13 4 2
+theorem tr13_16 : traceAt (field 13) 16 = raw 16 4 2
+theorem tr13_17 : traceAt (field 13) 17 = raw 17 4 2
+theorem tr13_18 : traceAt (field 13) 18 = raw 18 4 2
+theorem tr13_19 : traceAt (field 13) 19 = raw 19 4 2
+theorem tr15_0 : traceAt (field 15) 0 = raw 0 5 1
+theorem tr15_1 : traceAt (field 15) 1 = raw 1 5 1
+theorem tr15_2 : traceAt (field 15) 2 = raw 2 5 1
+theorem tr15_3 : traceAt (field 15) 3 = raw 3 5 1
+theorem tr15_4 : traceAt (field 15) 4 = raw 4 5 1
+theorem tr15_5 : traceAt (field 15) 5 = raw 5 5 1
+theorem tr15_6 : traceAt (field 15) 6 = raw 6 5 1
+theorem tr15_7 : traceAt (field 15) 7 = raw 7 5 1
+theorem tr15_8 : traceAt (field 15) 8 = raw 8 5 1
+theorem tr15_9 : traceAt (field 15) 9 = raw 9 5 1
+theorem tr15_10 : traceAt (field 15) 10 = raw 10 5 1
+theorem tr15_11 : traceAt (field 15) 11 = raw 11 5 1
+theorem tr15_12 : traceAt (field 15) 12 = raw 12 5 1
+theorem tr15_13 : traceAt (field 15) 13 = raw 13 5 1
+theorem tr15_14 : traceAt (field 15) 14 = raw 14 5 1
+theorem tr15_15 : traceAt (field 15) 15 = raw 15 5 1
+theorem tr15_16 : traceAt (field 15) 16 = raw 16 5 1
+theorem tr15_17 : traceAt (field 15) 17 = raw 17 5 1
+theorem tr15_18 : traceAt (field 15) 18 = raw 18 5 1
+theorem tr15_19 : traceAt (field 15) 19 = raw 19 5 1
+theorem tr15_20 : traceAt (field 15) 20 = raw 20 5 1
+theorem tr15_21 : traceAt (field 15) 21 = raw 21 5 1
+theorem tr16_4 : traceAt (field 16) 4 = raw 4 5 2
+theorem tr16_6 : traceAt (field 16) 6 = raw 6 5 2
+theorem tr16_13 : traceAt (field 16) 13 = raw 13 5 2
+theorem tr16_16 : traceAt (field 16) 16 = raw 16 5 2
+theorem tr16_17 : traceAt (field 16) 17 = raw 17 5 2
+theorem tr16_18 : traceAt (field 16) 18 = raw 18 5 2
+theorem tr16_19 : traceAt (field 16) 19 = raw 19 5 2
+theorem tr18_0 : traceAt (field 18) 0 = raw 0 6 1
+theorem tr18_1 : traceAt (field 18) 1 = raw 1 6 1
+theorem tr18_2 : traceAt (field 18) 2 = raw 2 6 1
+theorem tr18_3 : traceAt (field 18) 3 = raw 3 6 1
+theorem tr18_4 : traceAt (field 18) 4 = raw 4 6 1
+theorem tr18_5 : traceAt (field 18) 5 = raw 5 6 1
+theorem tr18_6 : traceAt (field 18) 6 = raw 6 6 1
+theorem tr18_7 : traceAt (field 18) 7 = raw 7 6 1
+theorem tr18_8 : traceAt (field 18) 8 = raw 8 6 1
+theorem tr18_9 : traceAt (field 18) 9 = raw 9 6 1
+theorem tr18_10 : traceAt (field 18) 10 = raw 10 6 1
+theorem tr18_11 : traceAt (field 18) 11 = raw 11 6 1
+theorem tr18_12 : traceAt (field 18) 12 = raw 12 6 1
+theorem tr18_13 : traceAt (field 18) 13 = raw 13 6 1
+theorem tr18_14 : traceAt (field 18) 14 = raw 14 6 1
+theorem tr18_15 : traceAt (field 18) 15 = raw 15 6 1
+theorem tr18_16 : traceAt (field 18) 16 = raw 16 6 1
+theorem tr18_17 : traceAt (field 18) 17 = raw 17 6 1
+theorem tr18_18 : traceAt (field 18) 18 = raw 18 6 1
+theorem tr18_19 : traceAt (field 18) 19 = raw 19 6 1
+theorem tr18_20 : traceAt (field 18) 20 = raw 20 6 1
+theorem tr18_21 : traceAt (field 18) 21 = raw 21 6 1
+theorem tr19_4 : traceAt (field 19) 4 = raw 4 6 2
+theorem tr19_6 : traceAt (field 19) 6 = raw 6 6 2
+theorem tr19_13 : traceAt (field 19) 13 = raw 13 6 2
+theorem tr19_16 : traceAt (field 19) 16 = raw 16 6 2
+theorem tr19_17 : traceAt (field 19) 17 = raw 17 6 2
+theorem tr19_18 : traceAt (field 19) 18 = raw 18 6 2
+theorem tr19_19 : traceAt (field 19) 19 = raw 19 6 2
+theorem signs : (List.range 22).map choices = discChars.map (fun d => [d])
+theorem onePrime : single.all (fun (i,j) => testNC i j && degR i % 2 == 0) = true
+theorem twoPrimes : double.all (fun (i,j,k) =>
+  testNC i j && testNC i k && degR i % 2 == 1 &&
+  mismatch (delta i j) (delta i k)) = true
+theorem sufficient : (List.range 7).all (fun j =>
+  (leg primes[j]! discChars[19]! == -1 || traces[j]![19]!.length == 3) &&
+  traces[j]![20]!.length >= traces[j]![21]!.length &&
+  (List.range 22).all fun i => (frobenius i j).length == dims[i]! + 1) = true
+theorem arrangement :
+    pts.length = 20 ∧
+    (pts.all fun u => u != (0,0,0) && (pts.filter fun v => cross u v == (0,0,0)).length == 1) = true ∧
+    (pairs.all fun (i,j) =>
+      let v := cross grid[i]! grid[j]!
+      v != (0,0,0) && pts.any (fun w => cross v w == (0,0,0)) &&
+      grid.all (fun l => (dot v l).natAbs ≤ 4)) = true ∧
+    ((pts.map incidence).countP fun r => (select r).length == 2) = 12 ∧ triples.length = 8 ∧
+    triples.length * 2^(9-3-1) = 256
+theorem hodge : [0,2,4,6,8].map summary =
+  [[1,1,8,1,0,9],[36,8,120,0,0,120],[126,23,120,78,0,198],
+   [84,16,8,344,84,184],[9,3,0,87,27,33]]
+theorem orbits :
+  ((sets 6).all (six.flatMap orbit).contains) = true ∧ ((sets 8).all (eight.flatMap orbit).contains) = true ∧
+  six.map baseDim = dims.take 16 ∧ eight.map baseDim = [9,10,11] ∧
+  (six ++ eight).map (fun r => (orbit r).length) =
+    [4,8,4,4,8,8,8,8,4,4,2,4,4,8,4,2,4,4,1]
+theorem ledger :
+    sixT = 256 ∧ eightT = 84 ∧
+    9+120+198+184+33 = 544 ∧ 544+2*(84+27) = 766 ∧
+    766-sixT-eightT = 426 ∧ 256+1+78 = 335 ∧
+    335+(344-sixT)+1 = 424 ∧ 426 < 518
+theorem lineCertificates : (List.range 16).all (fun i =>
+    let ls := splitLines[i]!
+    ls.length + (if i == 15 then 1 else 0) == split[i]!.length &&
+    ls.eraseDups.length == ls.length &&
+    (ls.zip split[i]!).all fun (l,d) => checkLine (rep i) l d) = true
+theorem centreEquations :
+    centre [0,0] = [0,1,-2,1,0] ∧
+    centre [1,1] = [0,0,-4,0,0] ∧
+    centre [1,-3] = [0,0,12,-96,192]
+theorem outsideCentre : supports.length = 532 ∧
+    supports.all (fun r => r &&& 495 != 495) = true
+theorem recordEquations : records.all checkRecord = true
+theorem sixSupport : (splitLines.flatten.all (fun l =>
+    (planes.flatMap images).any (parallel l))) = true ∧
+    ((records.drop 8).map rootsSupport) = [427,238] ∧
+    ((records.drop 8).map conicClass) = [4,4] ∧
+    ((records.drop 8).all fun d => (orbit (rep 15)).contains (rootsSupport d)) = true
+theorem fourSupport :
+  missing.length = 8 ∧ ((records.take 8).all fun d =>
+    missing.contains (rootsSupport d - 16)) = true ∧
+    ((records.take 8).map rootsSupport).eraseDups.length = 8
+theorem allPolynomials : (List.range 22).all (fun i =>
+    (List.range 7).all fun j => appendix[i]![j]! == frobenius i j &&
+      newtonCheck i j) = true
+theorem characterRanks : [0,2,4,6,8].map charTotals =
+  [[9,0,9,9,9],[120,0,120,120,120],[198,0,198,198,198],
+   [352,84,184,96,96],[87,27,33,3,1]]
+
+BrauerManin.lean  /  PicardBrauerCert.Brauer
+theorem boundary : triples.map inc = [7,73,273,146,84,292,56,448] ∧
+    small.length = 78 ∧ (small.all fun p => p.2.head! < 8) = true ∧
+    (big.map Prod.fst).eraseDups.length = 93 ∧ big.length = 93 ∧
+    (curves 511).length = 170
+theorem rank511 : row 511 = [[110,9,4,12,19,8,8,0],[112,48,80,16,0,0,0,0],[222,57,84,28,19,8,8,0],[426,222,60]] ∧
+    verify 511 [222,57,84,28,19,8,8,0] = true
+theorem rank495 : row 495 = [[50,5,0,4,15,4,8,0],[32,0,32,0,0,0,0,0],[82,5,32,4,15,4,8,0],[150,82,36]] ∧
+    verify 495 [82,5,32,4,15,4,8,0] = true
+theorem rank383 : row 383 = [[46,2,2,7,5,2,4,0],[40,16,32,8,0,0,0,0],[86,18,34,15,5,2,4,0],[164,86,22]] ∧
+    verify 383 [86,18,34,15,5,2,4,0] = true
+theorem rank510 : row 510 = [[50,3,1,3,11,5,4,0],[36,20,20,4,0,0,0,0],[86,23,21,7,11,5,4,0],[157,86,27]] ∧
+    verify 510 [86,23,21,7,11,5,4,0] = true
+theorem rank382 : row 382 = [[20,0,1,2,4,2,3,0],[10,6,6,2,0,0,0,0],[30,6,7,4,4,2,3,0],[56,30,12]] ∧
+    verify 382 [30,6,7,4,4,2,3,0] = true
+theorem rank351 : row 351 = [[20,0,1,4,1,1,2,0],[12,4,12,4,0,0,0,0],[32,4,13,8,1,1,2,0],[61,32,9]] ∧
+    verify 351 [32,4,13,8,1,1,2,0] = true
+theorem rank367 : row 367 = [[19,1,0,2,4,0,4,0],[12,0,12,0,0,0,0,0],[31,1,12,2,4,0,4,0],[54,31,11]] ∧
+    verify 367 [31,1,12,2,4,0,4,0] = true
+theorem rank319 : row 319 = [[18,1,0,2,2,1,1,0],[14,6,10,2,0,0,0,0],[32,7,10,4,2,1,1,0],[57,32,7]] ∧
+    verify 319 [32,7,10,4,2,1,1,0] = true
+theorem rank381 : row 381 = [[17,1,0,2,0,0,0,0],[16,8,12,4,0,0,0,0],[33,9,12,6,0,0,0,0],[60,33,3]] ∧
+    verify 381 [33,9,12,6,0,0,0,0] = true
+theorem rank506 : row 506 = [[20,1,0,1,5,3,2,0],[12,8,4,0,0,0,0,0],[32,9,4,1,5,3,2,0],[56,32,12]] ∧
+    verify 506 [32,9,4,1,5,3,2,0] = true
+theorem rank494 : row 494 = [[22,1,0,0,9,2,4,0],[8,0,8,0,0,0,0,0],[30,1,8,0,9,2,4,0],[54,30,16]] ∧
+    verify 494 [30,1,8,0,9,2,4,0] = true
+theorem rank254 : row 254 = [[24,1,0,0,7,2,0,0],[12,12,0,0,0,0,0,0],[36,13,0,0,7,2,0,0],[58,36,10]] ∧
+    verify 254 [36,13,0,0,7,2,0,0] = true
+theorem signCocycle (c : Nat → Int) (s : Nat → Bool) (a : Nat) (ha : s a = true)
+    (comm : ∀ i j, c i + (if s i then -c j else c j) =
+                   c j + (if s j then -c i else c i)) (j : Nat) :
+    c j = if s j then c a else 0
+theorem signQuotient (x y : Int) :
+    (∃ z : Int, x-y = -2*z) ↔ x%2 = y%2
+theorem permCocycle {I G : Type} (mul : G → G → G) (a : G → I → I)
+    (f : G → I → Int) (o i : I) (g t u : G)
+    (c : ∀ x y j, f (mul x y) j = f x j + f y (a x j))
+    (kill : ∀ x, a x o = o → f x o = 0)
+    (hi : a t o = i) (hu : a u o = a g i)
+    (hh : a (mul (mul t g) u) o = o) (hh' : a (mul t g) o = a g i)
+    (sq : a (mul u u) o = o) :
+    f g i = f u o - f t o
+theorem stabilizer (x e : Int) (he : e = e+e) (hx : e = x+x) : x = 0
+theorem basisCocycles :
+    ((List.range 8).all fun k =>
+      ((List.range 8).any (oddDot · k)) == (k != 0) &&
+      (List.range 8).all fun g => (List.range 8).all fun h =>
+        coc k (g ^^^ h) == coc k g + (if oddDot g k then -coc k h else coc k h)) = true
+theorem ruling (a b c x y z : Int) :
+    (a*(a+c)*x+a*b*y)^2 - (a*b*c*(-a-b-c))*y^2 =
+    a*(a+c)*(c*(a*x^2+b*y^2+c*z^2) +
+      (a*x+b*y+c*z)*(a*x+b*y-c*z))
+theorem normMult (x y z w : Int) :
+    (x*z+3*y*w)^2-3*(x*w+y*z)^2 = (x^2-3*y^2)*(z^2-3*w^2)
+theorem tangents :
+  (syms.all fun (u,v) => checkQ u && checkQ v) = true ∧
+  syms.map (fun p => value p 0) = [0,0,0,0,0] ∧
+  (syms.all fun p => (List.range 9).all fun i => value p (2^i) < 2) = true ∧
+  syms.map evalMask = [45,195,360,390,238]
+theorem lower : family.map spanRank = [8,8,2,4,2,1,2,1,1,2,4,2]
+theorem noFixed :
+  frob.length = 22 ∧ (frob.all fun (l,u,v) => u.1 != v.1 && hit l u && hit l v) = true
+theorem splittingFields : family.all fieldsOK = true
+
+OrbifoldCovers.lean  /  Wave4K
+theorem nodes511 : check 511 32 8 426 249 rows511 cert511 = true
+theorem nodes495 : check 495 16 4 150 61 rows495 cert495 = true
+theorem nodes383 : check 383 16 6 164 91 rows383 cert383 = true
+theorem nodes510 : check 510 16 5 157 76 rows510 cert510 = true
+theorem nodes382 : check 382 8 3 56 22 rows382 cert382 = true
+theorem nodes351 : check 351 8 4 61 29 rows351 cert351 = true
+theorem nodes367 : check 367 8 3 54 22 rows367 cert367 = true
+theorem nodes319 : check 319 8 4 57 29 rows319 cert319 = true
+theorem nodes381 : check 381 8 5 60 36 rows381 cert381 = true
+theorem nodes506 : check 506 8 3 56 22 rows506 cert506 = true
+theorem nodes494 : check 494 8 2 54 15 rows494 cert494 = true
+theorem nodes254 : check 254 8 3 58 22 rows254 cert254 = true
+theorem allArrangements : masks.all geometry = true
+theorem dyadicChart :
+    let a := (List.range 8).map (fun i => 4*i+1)
+    (a.all fun x => a.all fun y => a.all fun z => oddChart x y z) = true
+theorem oddDivisor (k a b : Int) (h : 2*a = (2*k+1)*b) :
+    (2*k+1) ∣ a
+theorem AFtwist :
+    527^2+23^2 = 2*373^2 ∧ 527^2+289^2 = 2*425^2 ∧
+    23^2+289^2 = 2*205^2 ∧ 565^2+205^2 = 2*425^2 ∧
+    (527+2*373+23)*(527+2*425+289) = 34*(36*7)^2 ∧
+    527^2+425^2 = 373^2+565^2
+
+MainTheorems.lean  /  PicardBrauerCert
+theorem divisorCounts :
+    columnSum 0 = 766 ∧ columnSum 3 = 426 ∧ columnSum 4 = 424
+theorem sameInputs :
+    Brauer.inputs = (List.range 19).map (fun i =>
+      (Picard.rep i, (curveSigns i).map Brauer.cls))
+theorem rankTable : family.map ranks =
+    [[426,222,60],[150,82,36],[164,86,22],[157,86,27],
+     [56,30,12],[61,32,9],[54,31,11],[57,32,7],
+     [60,33,3],[56,32,12],[54,30,16],[58,36,10]]
+theorem evaluationSpanOrders :
+    family.map spanRank = [8,8,2,4,2,1,2,1,1,2,4,2]
+theorem fixedSpaceTest :
+    frob.length = 22 ∧
+    ((List.range 22).all fun i =>
+      let (l,u,v) := frob[i]!
+      l == Picard.split[i]! && agrees i u && agrees i v) = true ∧
+    (frob.all fun (l,u,v) =>
+      u.1 != v.1 && hit l u && hit l v) = true
